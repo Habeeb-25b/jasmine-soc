@@ -32,13 +32,10 @@ The diagram is a logical architecture view. See [deployment boundaries](docs/dep
 
 ### Main SOC workflow — ingestion
 ![Ingestion overview](docs/screenshots/main-soc-01-ingestion.png)
-![Ingestion detail](docs/screenshots/main-soc-1.1-ingestion.png)
 
 ### Main SOC workflow — investigation
-![Investigation workflow](docs/screenshots/main-soc-02-investigation.png)
 
 ### Main SOC workflow — decision routing
-![Decision routing overview](docs/screenshots/main-soc-03-decision-routing.png)
 ![Decision routing detail 1](docs/screenshots/main-soc-03.1-decision-routing.png)
 ![Decision routing detail 2](docs/screenshots/main-soc-03.2-decision-routing.png)
 ![Decision routing detail 3](docs/screenshots/main-soc-03.3-decision-routing.png)
