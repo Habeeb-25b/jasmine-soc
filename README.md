@@ -36,8 +36,6 @@ The diagram is a logical architecture view. See [deployment boundaries](docs/dep
 ### Main SOC workflow — investigation
 
 ### Main SOC workflow — decision routing
-![Decision routing detail 1](docs/screenshots/main-soc-03.1-decision-routing.png)
-![Decision routing detail 2](docs/screenshots/main-soc-03.2-decision-routing.png)
 ![Decision routing detail 3](docs/screenshots/main-soc-03.3-decision-routing.png)
 
 ### Report generation
