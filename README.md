@@ -30,7 +30,9 @@ The diagram presents the platform's logical components and integrations. Refer t
 
 ### Main SOC workflow — ingestion
 
-![Main SOC workflow — ingestion](docs/screenshots/main-soc-01-ingestion.png)
+![Main SOC workflow — ingestion overview](docs/screenshots/main-soc-01-ingestion.png)
+
+![Main SOC workflow — ingestion detail](docs/screenshots/main-soc-1.1-ingestion.png)
 
 ### Main SOC workflow — investigation
 
@@ -38,11 +40,23 @@ The diagram presents the platform's logical components and integrations. Refer t
 
 ### Main SOC workflow — decision routing
 
-![Main SOC workflow — decision routing](docs/screenshots/main-soc-03-decision-routing.png)
+![Main SOC workflow — decision routing overview](docs/screenshots/main-soc-03-decision-routing.png)
 
-## Wazuh Dashboard
+![Main SOC workflow — decision routing detail 1](docs/screenshots/main-soc-03.1-decision-routing.png)
 
-![JASMINE SOC Wazuh Dashboard](docs/wazuh-dashboard.png.JPG)
+![Main SOC workflow — decision routing detail 2](docs/screenshots/main-soc-03.2-decision-routing.png)
+
+![Main SOC workflow — decision routing detail 3](docs/screenshots/main-soc-03.3-decision-routing.png)
+
+### Report-generation workflow
+
+![Report generation — initial workflow](docs/screenshots/report-generation-initial.png)
+
+![Report generation — final workflow](docs/screenshots/report-generation-final.png)
+
+### Discord notification
+
+![JASMINE SOC Discord notification](docs/screenshots/dicord_notification.jpg)
 
 ## High-level architecture
 
