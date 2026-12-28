@@ -186,6 +186,12 @@ Planned stages:
 
 The design principle is **AI may reduce repetitive analyst workload, but it must not bypass deterministic safeguards, evidence requirements, or human approval for consequential response actions**.
 
+## Deployment status
+
+The AWS EC2 deployment is being shut down/decommissioned. Treat JASMINE SOC as an offline portfolio project unless a future deployment is explicitly documented and tested. The public repository preserves selected documentation, screenshots, and sanitized reference workflow artifacts; it does not provide a running service or prove current end-to-end availability.
+
+Stopping or terminating EC2 does not automatically remove separately stored resources. Before closing the AWS environment, independently review and remove any resources you no longer need, including EBS volumes and snapshots, S3 report objects/buckets, IAM roles and policies, security groups, Elastic IPs, and stored credentials or webhook secrets. Preserve any evidence or backups you intend to keep before deletion.
+
 ## Project status
 
 The public documentation and artifact-validation workflow are published. The repository is a technical portfolio and engineering record, not a claim of independent security certification or production readiness. Only two complete sanitized workflow exports are included; INITIAL, FINAL, and Discord full workflow exports remain unpublished because their complete source JSON was not available for a fresh security review in the publication workspace. The FINAL report HTML Code-node snippet is not a substitute for the full workflow. Dashboard/approval authentication and end-to-end behavior also require verification in the deployed environment. See [known gaps](docs/validation-and-known-gaps.md) and the [release checklist](docs/release-checklist.md).
