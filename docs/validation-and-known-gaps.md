@@ -17,7 +17,7 @@ This register captures issues identified while reviewing the supplied n8n workfl
 | Area | Finding | Required verification |
 |---|---|---|
 | Webhook authentication | Five webhook nodes in the supplied export had no node-level authentication configured. | Confirm an authenticated reverse proxy/API gateway or equivalent protects every route; test direct access. |
-| Decision handler | Dashboard code calls `human-approval-decision`; handler was not included in this API export. | Locate and review the handler, its authentication, authorization, validation, and audit writes. |
+| Decision handler | The handler is present in the main Wazuh ingestion export, not in the separate dashboard API export. Its webhook node has no node-level authentication configured. | Verify gateway/reverse-proxy authentication, actor identity, role authorization, request validation, replay protection, and audit writes end to end. |
 | Report download | Incident ID is used to locate a report record before S3 retrieval. | Enforce server-side incident-level authorization and test IDOR attempts. |
 | Analyst identity | UI fields are not a trusted identity source. | Derive actor identity from authenticated server-side context. |
 | S3 permissions | Export references an Assume Role credential. | Confirm least-privilege access to only the required bucket/prefix. |
@@ -38,7 +38,7 @@ This register captures issues identified while reviewing the supplied n8n workfl
 
 - Confirm the INITIAL report workflow and FINAL report workflow use compatible report metadata schemas.
 - Confirm the main workflow invokes the correct report child workflow and passes a stable incident ID.
-- Confirm the approval-decision handler is present and connected to the dashboard.
+- Confirm the dashboard's `human-approval-decision` route reaches the handler in the main ingestion workflow and is protected by verified authentication and authorization.
 - Confirm Discord webhook secrets are rotated if exposed in any shared export or screenshot.
 - Confirm notification payloads do not contain raw telemetry, credentials, or unnecessary personal data.
 - Confirm n8n webhook endpoints are not publicly reachable without authentication.
