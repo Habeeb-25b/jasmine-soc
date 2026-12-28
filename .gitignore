@@ -1,0 +1,36 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Local databases and runtime state
+.n8n/
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local exports and archives (review before explicitly adding)
+*.zip
+*.tar
+*.gz
