@@ -1,6 +1,6 @@
 # Sanitized n8n Reference Exports
 
-These files are sanitized reference copies, not ready-to-run deployments. Production workflows are not modified.
+These files are sanitized reference copies, not ready-to-run deployments. Production workflows are not modified. A GitHub Actions check parses the JSON and checks inactive state, credential/pinned-data removal, and common secret/private-IP patterns on changes to this folder.
 
 ## Available exports
 
