@@ -9,6 +9,9 @@ This page describes the security principles expected for JASMINE SOC. It is not 
 - Do not embed long-lived AWS access keys in n8n nodes, scripts, workflow JSON, or repository files.
 - Restrict access to the n8n editor, Wazuh Dashboard, EC2 host, S3 bucket, and Discord channels.
 - Use separate identities and permissions for administrators, analysts, and automation where practical.
+- Require authentication on every externally reachable n8n webhook. In the supplied exports, the main Wazuh ingest webhook uses header authentication, the human-approval-decision webhook has no node-level authentication, and the five analyst dashboard API webhooks have no node-level authentication. Verify an authenticated gateway or reverse proxy protects the latter routes before exposure.
+- Derive analyst identity and role from trusted server-side authentication context; do not trust identity fields submitted by browser clients.
+- Enforce incident-level authorization on approval history, incident details, and report-download requests to prevent cross-incident access.
 
 ## Secrets
 
