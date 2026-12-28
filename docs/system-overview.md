@@ -70,6 +70,12 @@ Keep these boundaries distinct in architecture diagrams and operational document
 
 Do not imply that Bedrock or S3 run inside the EC2 Docker network. Do not imply that Discord is inside the SOC data store.
 
+## Deployment and backup status
+
+The EC2-hosted deployment is being decommissioned. This repository describes the system as an offline portfolio architecture, not a currently running service.
+
+The project owner reports a separate EC2 instance for backup purposes. The available repository evidence does not establish backup synchronization, recoverability, restore-test results, or automatic failover. The second instance must not be represented as a high-availability design without supporting evidence.
+
 ## 4. Evidence and decision principles
 
 - Preserve the original alert and supporting evidence where the workflow permits.
