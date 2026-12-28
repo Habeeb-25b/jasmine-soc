@@ -9,8 +9,6 @@ This directory contains screenshots of the actual JASMINE SOC environment and it
 ## Main SOC workflow
 
 - `main-soc-01-ingestion.png` — ingestion overview.
-- `main-soc-03.1-decision-routing.png` — decision-routing detail 1.
-- `main-soc-03.2-decision-routing.png` — decision-routing detail 2.
 - `main-soc-03.3-decision-routing.png` — decision-routing detail 3.
 
 ## Separate report-generation workflow
@@ -28,4 +26,4 @@ The README at the repository root embeds the screenshots for portfolio viewing. 
 
 ## Publication note
 
-Three workflow screenshots that displayed an internal private IP address were removed from the public repository. Keep internal endpoint addresses and hostnames out of future screenshots; use a redacted capture before publishing.
+Five workflow screenshots that displayed an internal private IP address or internal n8n workflow identifiers were removed from the public repository. Keep internal endpoint addresses, hostnames, and workflow identifiers out of future screenshots; use a redacted capture before publishing.
