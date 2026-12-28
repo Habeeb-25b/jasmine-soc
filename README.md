@@ -155,6 +155,21 @@ This public repository excludes raw production n8n exports. It includes two inac
 
 If a credential was exposed, revoke or rotate it. Removing it from a later commit does not invalidate the old copy in Git history.
 
+## Future roadmap
+
+The next planned enhancement is **AI-assisted low-severity alert triage and handling**. This is a future development objective, not a capability claimed as currently implemented.
+
+Planned stages:
+
+1. **Triage first:** classify low-severity alerts using alert context, endpoint evidence, asset criticality, and available enrichment.
+2. **Evidence and confidence gates:** require traceable supporting evidence, deterministic policy checks, and explicit confidence thresholds. Missing or conflicting telemetry must not be treated as proof of safety.
+3. **Constrained handling:** initially recommend actions rather than execute them. Any later automatic handling must be limited to explicitly allowlisted, reversible, low-impact actions.
+4. **Escalation:** route uncertain, conflicting, high-impact, or policy-sensitive alerts to an analyst.
+5. **Auditability:** record the alert, evidence, model/policy version, decision rationale, action taken (if any), and outcome.
+6. **Evaluation before rollout:** test false-negative and false-positive rates against a labelled dataset, run in shadow mode, and require analyst approval before enabling automated handling.
+
+The design principle is **AI may reduce repetitive analyst workload, but it must not bypass deterministic safeguards, evidence requirements, or human approval for consequential response actions**.
+
 ## Project status
 
 The public documentation and artifact-validation workflow are published. The repository is a technical portfolio and engineering record, not a claim of independent security certification or production readiness. Only two complete sanitized workflow exports are included; INITIAL, FINAL, and Discord full workflow exports remain unpublished because their complete source JSON was not available for a fresh security review in the publication workspace. The FINAL report HTML Code-node snippet is not a substitute for the full workflow. Dashboard/approval authentication and end-to-end behavior also require verification in the deployed environment. See [known gaps](docs/validation-and-known-gaps.md) and the [release checklist](docs/release-checklist.md).
