@@ -71,11 +71,13 @@ The diagram is a logical trust-boundary view, not a verified network topology. T
 ### Wazuh Dashboard
 ![Wazuh Dashboard](docs/screenshots/wazuh-dashboard.png.JPG)
 
-### Main SOC workflow — ingestion
-![Ingestion overview](docs/screenshots/main-soc-01-ingestion.png)
+### Main SOC workflow — selected screenshots
 
-### Main SOC workflow — decision routing
-![Decision routing detail](docs/screenshots/main-soc-03.3-decision-routing.png)
+The public repository currently includes two retained screenshots from the Main SOC workflow: the ingestion overview and decision-routing detail. Five additional workflow screenshots were removed from the public repository because they exposed internal private IP addresses or n8n workflow identifiers. These two images therefore represent selected sections, not the complete workflow.
+
+![Main SOC workflow — ingestion overview](docs/screenshots/main-soc-01-ingestion.png)
+
+![Main SOC workflow — decision-routing detail 3](docs/screenshots/main-soc-03.3-decision-routing.png)
 
 ### Report generation
 ![Initial report workflow](docs/screenshots/report-generation-initial.png)
