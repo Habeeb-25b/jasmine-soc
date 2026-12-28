@@ -10,7 +10,7 @@ This directory documents the n8n workflows that make up the JASMINE SOC automati
 | `AI SOC – Analyst Approval Dashboard API` | Analyst dashboard HTML, pending approvals, approval history, incident details, report retrieval | 21 nodes. Webhook authentication and incident-level authorization require deployment verification. |
 | `JASMINE SOC - INITIAL Report Generator` | Initial incident report generation | Reviewed from previously supplied workflow material; refer to report lifecycle notes. |
 | `JASMINE SOC - FINAL Report Generator` | Final report with approval and audit context; HTML-to-PDF; S3 upload; report metadata persistence | Complete export reviewed. Includes a disconnected `Convert to File` node and other items in the known-gaps register. |
-| Discord notification workflow | Operational notifications | Previously supplied and reviewed. Rotate any webhook credential that was exposed in shared/exported material. |
+| Discord notification workflow | Operational notifications | A supplied workflow screenshot shows the Discord notification path; a complete standalone JSON export is not available in the Library for validation. Rotate any webhook credential that was exposed in shared/exported material. |
 
 The dashboard calls a `human-approval-decision` webhook path. Review of the supplied 95-node `Wazuh - Security Alert Ingestion` export confirms that this webhook and its approval-validation/audit path are embedded in the main ingestion workflow; it is not a separate workflow export. The webhook node itself has no n8n authentication configured in the supplied export, so an authenticated reverse proxy/gateway or equivalent control must be verified before exposure.
 
