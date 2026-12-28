@@ -32,7 +32,9 @@ Expected notification categories include:
 
 Discord should not be treated as the source of truth for incident records. Keep messages concise and avoid raw telemetry, credentials, and unnecessary personal or endpoint information.
 
-**Workflow-mapping note:** the supplied main ingestion export contains a child-workflow call whose cached name is `JASMINE SOC – Email Notification` and whose input mapping includes `analyst_email`. Separate supplied evidence shows a Discord notification workflow. The exact live child-workflow target and whether the Discord flow is invoked by the main workflow have not been verified. Do not assume the email-named call is the Discord workflow.
+**Discord workflow structure shown in the supplied screenshot:** Execute Workflow Trigger → Normalize Notification Data → Build Discord Message → Send Discord Notification (HTTP POST) → Merge → Insert row. The Data Table is identified in the supplied workflow material as `Wazuh_Notification_Log`. The public repository documents this path from the screenshot; it does not include a standalone JSON export.
+
+**Workflow-mapping note:** the supplied main ingestion export contains a child-workflow call whose cached name is `JASMINE SOC – Email Notification` and whose input mapping includes `analyst_email`. Separate supplied evidence shows the six-node Discord notification workflow. The exact live child-workflow target and whether the Discord flow is invoked by the main workflow have not been verified. Do not assume the email-named call is the Discord workflow.
 
 ## Gotenberg HTTP API
 
