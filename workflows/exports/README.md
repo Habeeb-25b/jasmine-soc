@@ -14,10 +14,10 @@ These files are sanitized reference copies, not ready-to-run deployments. Produc
 - These are reference templates. Recreate Data Tables and configure credentials, URLs, child-workflow IDs, webhook authentication, and deployment-specific settings before use.
 - Both exports are inactive.
 - The main workflow has a known validation-condition type mismatch and a missing-hash branch concern documented in [validation findings](../../docs/validation-and-known-gaps.md).
-- The dashboard export's webhook routes require authenticated access controls and incident-level authorization. The approval-decision handler is a separate dependency.
+- The dashboard export's webhook routes require authenticated access controls and incident-level authorization. The `human-approval-decision` handler is embedded in the main ingestion workflow export; its webhook node has no n8n authentication configured in the supplied export, so verify an authenticated gateway/reverse proxy before exposure.
 - Import into a non-production n8n instance first. Validate every node and expression; n8n may require node IDs or resource selectors to be reselected.
 - Do not activate these templates on a production instance without completing the security and end-to-end test checklist.
 
 ## Not yet included
 
-INITIAL and FINAL report-generator exports, the notification workflow export, and the human-approval-decision handler are not included in this folder yet. The FINAL workflow was reviewed from JSON pasted in chat, but a complete source export file is not available in the Library for reliable sanitization and JSON revalidation. Do not manufacture a workflow export from summary notes.
+INITIAL and FINAL report-generator exports and the standalone Discord notification workflow export are not included in this folder yet. The FINAL workflow was reviewed from JSON pasted in chat, and its report-generation JavaScript is present in the Library, but a complete standalone n8n workflow JSON is not available for reliable sanitization and JSON revalidation. The approval-decision webhook is included within the main ingestion workflow, not a separate export. Do not manufacture workflow exports from summary notes or node-code fragments.
