@@ -185,7 +185,6 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 ├── docs/
-│   ├── architecture.png
 │   ├── system-overview.md
 │   ├── deployment-overview.md
 │   ├── integrations.md
