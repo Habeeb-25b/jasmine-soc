@@ -43,7 +43,22 @@ The diagram is a logical architecture view. See [deployment boundaries](docs/dep
 ### Discord notification
 ![Discord notification](docs/screenshots/dicord_notification.jpg)
 
-See the [screenshot index](docs/screenshots/README.md) for the exact image inventory.
+### Analyst dashboard evidence
+
+The following screenshots show the dashboard views captured during the project. They are retained in the evidence-upload folder.
+
+![Dashboard screenshot 1](evidence-upload/dashboard/dashboard-01.png)
+![Dashboard screenshot 2](evidence-upload/dashboard/dashboard-02.png)
+![Dashboard screenshot 3](evidence-upload/dashboard/dashboard-03.png)
+![Dashboard screenshot 4](evidence-upload/dashboard/dashboard-04.png)
+![Dashboard screenshot 5](evidence-upload/dashboard/dashboard-05.png)
+![Dashboard screenshot 6](evidence-upload/dashboard/dashboard-06.png)
+
+### Discord alert evidence
+
+![Discord alert screenshot](evidence-upload/discord/discord-alert.png)
+
+The evidence screenshots may contain operational identifiers or incident details. Review and redact them before wider redistribution. See the [uploaded evidence index](evidence-upload/README.md) and [screenshot index](docs/screenshots/README.md) for the image inventory.
 
 ## High-level data flow
 
