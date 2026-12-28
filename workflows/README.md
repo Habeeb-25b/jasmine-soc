@@ -14,6 +14,8 @@ This directory documents the n8n workflows that make up the JASMINE SOC automati
 
 The dashboard calls a `human-approval-decision` webhook path. Review of the supplied 95-node `Wazuh - Security Alert Ingestion` export confirms that this webhook and its approval-validation/audit path are embedded in the main ingestion workflow; it is not a separate workflow export. The webhook node itself has no n8n authentication configured in the supplied export, so an authenticated reverse proxy/gateway or equivalent control must be verified before exposure.
 
+The main ingestion export also contains a child-workflow call named `JASMINE SOC – Email Notification` with an `analyst_email` input. Separate supplied evidence shows a six-node Discord notification workflow. The live mapping between these two pieces has not been verified; the repository does not claim that the email-named child call invokes Discord.
+
 ## Main ingestion workflow — observed responsibilities
 
 The supplied export contains logic for Wazuh alert validation and normalization, duplicate handling, persistence to n8n Data Tables, extraction of process/account/logon/session/network evidence, conditional VirusTotal file-hash lookup, correlation, and deterministic guardrail results.
