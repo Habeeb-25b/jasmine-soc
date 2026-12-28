@@ -33,10 +33,8 @@ The diagram is a logical architecture view. See [deployment boundaries](docs/dep
 ### Main SOC workflow — ingestion
 ![Ingestion overview](docs/screenshots/main-soc-01-ingestion.png)
 
-### Main SOC workflow — investigation
-
 ### Main SOC workflow — decision routing
-![Decision routing detail 3](docs/screenshots/main-soc-03.3-decision-routing.png)
+![Decision routing detail](docs/screenshots/main-soc-03.3-decision-routing.png)
 
 ### Report generation
 ![Initial report workflow](docs/screenshots/report-generation-initial.png)
@@ -102,6 +100,7 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 
 - [System overview](docs/system-overview.md)
 - [Workflow catalog and export policy](workflows/README.md)
+- [Sanitized workflow exports](workflows/exports/README.md)
 - [n8n Code-node snippets](workflows/snippets/README.md)
 - [Report lifecycle](docs/report-lifecycle.md)
 - [Analyst dashboard and approval API](docs/analyst-dashboard.md)
@@ -121,6 +120,8 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 ```text
 .
 ├── README.md
+├── SECURITY.md
+├── CONTRIBUTING.md
 ├── docs/
 │   ├── architecture.png
 │   ├── system-overview.md
@@ -137,14 +138,15 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 ├── .github/
 │   └── workflows/
 │       └── public-artifact-validation.yml
-├── SECURITY.md
-├── CONTRIBUTING.md
 └── workflows/
     ├── README.md
-    └── exports/
+    ├── exports/
+    │   ├── README.md
+    │   ├── wazuh-alert-ingestion.sanitized.json
+    │   └── analyst-approval-dashboard-api.sanitized.json
+    └── snippets/
         ├── README.md
-        ├── wazuh-alert-ingestion.sanitized.json
-        └── analyst-approval-dashboard-api.sanitized.json
+        └── final-report-html-generator.js
 ```
 
 ## Security and publication policy
@@ -155,7 +157,7 @@ If a credential was exposed, revoke or rotate it. Removing it from a later commi
 
 ## Project status
 
-This repository is a technical portfolio and engineering record, not a claim of independent security certification or production readiness. Some integration and authorization controls remain subject to end-to-end verification. The [known-gaps register](docs/validation-and-known-gaps.md) makes those limitations explicit.
+The public documentation and artifact-validation workflow are published. The repository is a technical portfolio and engineering record, not a claim of independent security certification or production readiness. Only two complete sanitized workflow exports are included; INITIAL, FINAL, and Discord full workflow exports remain unpublished because their complete source JSON was not available for a fresh security review in the publication workspace. The FINAL report HTML Code-node snippet is not a substitute for the full workflow. Dashboard/approval authentication and end-to-end behavior also require verification in the deployed environment. See [known gaps](docs/validation-and-known-gaps.md) and the [release checklist](docs/release-checklist.md).
 
 ## Disclaimer
 
