@@ -54,6 +54,15 @@ The following screenshots show the dashboard views captured during the project. 
 ![Dashboard screenshot 5](evidence-upload/dashboard/dashboard-05.png)
 ![Dashboard screenshot 6](evidence-upload/dashboard/dashboard-06.png)
 
+## Generated incident reports
+
+The repository includes the two report artifacts captured for the demonstrated incident:
+
+- [INITIAL incident report (PDF)](evidence-upload/reports/JASMINE-SOC-INITIAL-INC-1798460536.15153720.pdf) — the initial investigation report generated during incident processing.
+- [FINAL incident report (PDF)](evidence-upload/reports/JASMINE-SOC-FINAL-INC-1798460536.15153720.pdf) — the final report artifact generated for the same incident.
+
+These files are included as project evidence, not as proof that the report pipeline is currently running. Review every page for personal data, host identifiers, internal addresses, tokens, and other operational details before keeping the PDFs public. See the [report evidence index](evidence-upload/reports/README.md) and [report lifecycle documentation](docs/report-lifecycle.md).
+
 ### Discord alert evidence
 
 ![Discord alert screenshot](evidence-upload/discord/discord-alert.png)
