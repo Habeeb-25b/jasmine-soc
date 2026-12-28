@@ -12,7 +12,7 @@ This directory documents the n8n workflows that make up the JASMINE SOC automati
 | `JASMINE SOC - FINAL Report Generator` | Final report with approval and audit context; HTML-to-PDF; S3 upload; report metadata persistence | Complete export reviewed. Includes a disconnected `Convert to File` node and other items in the known-gaps register. |
 | Discord notification workflow | Operational notifications | Previously supplied and reviewed. Rotate any webhook credential that was exposed in shared/exported material. |
 
-The dashboard calls a `human-approval-decision` webhook path. The implementing workflow was not established by the dashboard API export alone; treat it as an external dependency until its handler and access controls are confirmed.
+The dashboard calls a `human-approval-decision` webhook path. Review of the supplied 95-node `Wazuh - Security Alert Ingestion` export confirms that this webhook and its approval-validation/audit path are embedded in the main ingestion workflow; it is not a separate workflow export. The webhook node itself has no n8n authentication configured in the supplied export, so an authenticated reverse proxy/gateway or equivalent control must be verified before exposure.
 
 ## Main ingestion workflow — observed responsibilities
 
@@ -46,9 +46,9 @@ Do not commit raw n8n exports. Before publishing an export:
 
 A sanitized export is not automatically safe merely because credential values are stored separately by n8n.
 
-## Why exports are not included yet
+## Why remaining exports are not included yet
 
-The reviewed exports contain environment-specific identifiers and references, and the dashboard/API review identified authorization questions that must be resolved before presenting the workflow JSON as a safe reusable template. Screenshots and workflow documentation are provided as evidence of the workflow structure without publishing those operational details.
+The supplied Library currently contains the complete main ingestion and analyst dashboard API exports, plus FINAL report-generation JavaScript, but no complete standalone INITIAL/FINAL report-generator JSON or standalone Discord notification workflow JSON that can be validated as an n8n export. The dashboard/API review also identified authorization questions that must be resolved before presenting the workflow JSON as a safe reusable template. Screenshots and workflow documentation provide evidence of the workflow structure without publishing unreviewed operational details.
 
 ## Future artifact layout
 
