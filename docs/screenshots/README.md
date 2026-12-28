@@ -8,10 +8,16 @@ This directory contains selected screenshots captured from the JASMINE SOC envir
 
 ## Main SOC workflow
 
-- `main-soc-01-ingestion.png` — ingestion overview.
-- `main-soc-03.3-decision-routing.png` — decision-routing detail 3.
+The following six screenshots document the Main SOC workflow across ingestion, investigation, and decision routing:
 
-These are the two Main SOC workflow screenshots currently retained in the public repository. Five additional workflow screenshots were removed because they displayed an internal private IP address or internal n8n workflow identifiers. The two retained images are selected views, not a complete visual representation of the Main SOC workflow. Do not infer missing workflow sections from these screenshots.
+- `main-soc-01-ingestion.png` — Main SOC workflow — ingestion overview.
+- `main-soc-02-investigation.png` — Main SOC workflow — investigation stage.
+- `main-soc-03-decision-routing.png` — Main SOC workflow — decision-routing overview.
+- `main-soc-03.1-decision-routing.png` — Main SOC workflow — decision-routing section 3.1.
+- `main-soc-03.2-decision-routing.png` — Main SOC workflow — decision-routing section 3.2.
+- `main-soc-03.3-decision-routing.png` — Main SOC workflow — decision-routing section 3.3.
+
+These are selected visual sections of the Main SOC workflow. The filenames identify the documented stages and subsections; consult the workflow documentation and sanitized workflow reference for node-level details.
 
 ## Separate report-generation workflow
 
