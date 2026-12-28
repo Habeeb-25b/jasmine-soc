@@ -1,0 +1,101 @@
+name: Validate public workflow artifacts
+
+on:
+  push:
+    paths:
+      - "workflows/exports/**"
+      - ".github/workflows/public-artifact-validation.yml"
+  pull_request:
+    paths:
+      - "workflows/exports/**"
+      - ".github/workflows/public-artifact-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate sanitized n8n exports
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Parse and inspect workflow exports
+        shell: bash
+        run: |
+          python - <<'PY'
+          import ipaddress
+          import json
+          import pathlib
+          import re
+          import sys
+
+          export_dir = pathlib.Path("workflows/exports")
+          files = sorted(export_dir.glob("*.sanitized.json"))
+          if not files:
+              raise SystemExit("No sanitized workflow exports found.")
+
+          secret_patterns = [
+              re.compile(r"discord(?:app)?\.com/api/webhooks/\d+/[A-Za-z0-9_-]+", re.I),
+              re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+              re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
+              re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+              re.compile(r"\bBearer\s+[A-Za-z0-9._~+/-]{20,}", re.I),
+          ]
+
+          def walk(value):
+              if isinstance(value, dict):
+                  for key, child in value.items():
+                      if key == "credentials" and child:
+                          raise ValueError("n8n credential object found")
+                      if key == "pinData" and child:
+                          raise ValueError("pinned execution data found")
+                      yield from walk(child)
+              elif isinstance(value, list):
+                  for child in value:
+                      yield from walk(child)
+              elif isinstance(value, str):
+                  yield value
+
+          failed = False
+          for path in files:
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  if data.get("active") is not False:
+                      raise ValueError("workflow must be inactive (active=false)")
+                  if not isinstance(data.get("nodes"), list) or not data["nodes"]:
+                      raise ValueError("missing or empty nodes array")
+                  if not isinstance(data.get("connections"), dict):
+                      raise ValueError("missing connections object")
+
+                  strings = list(walk(data))
+                  text = "\n".join(strings)
+                  for pattern in secret_patterns:
+                      if pattern.search(text):
+                          raise ValueError(f"possible secret matched: {pattern.pattern}")
+
+                  for candidate in re.findall(
+                      r"(?<![\w.])(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|"
+                      r"192\.168\.\d{1,3}\.\d{1,3}|"
+                      r"172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(?![\w.])",
+                      text,
+                  ):
+                      try:
+                          ip = ipaddress.ip_address(candidate)
+                      except ValueError:
+                          continue
+                      raise ValueError(f"private IPv4 address found: {ip}")
+
+                  print(
+                      f"PASS {path}: {len(data['nodes'])} nodes, "
+                      f"{len(data['connections'])} connection groups"
+                  )
+              except Exception as exc:
+                  failed = True
+                  print(f"FAIL {path}: {exc}", file=sys.stderr)
+
+          if failed:
+              raise SystemExit(1)
+          PY
