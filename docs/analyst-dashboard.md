@@ -10,9 +10,9 @@ The supplied `AI SOC – Analyst Approval Dashboard API` export contains 21 node
 - Incident approval details and correlated incident context.
 - Pending incident/report information.
 - INITIAL/FINAL report metadata lookup.
-- PDF retrieval from Amazon S3 using an AWS Assume Role credential.
+- PDF retrieval from Amazon S3 using an AWS Assume Role credential reference.
 
-The dashboard is the analyst-facing interface. Discord is a separate notification channel; it is not the dashboard or the source of truth for approval records.
+The dashboard is the analyst-facing interface. Discord is a separate external notification channel; it is not the dashboard or the source of truth for approval records.
 
 ## Approval semantics
 
@@ -37,30 +37,28 @@ The workflow includes webhook routes for:
 - Incident details.
 - Incident report download.
 
-The dashboard JavaScript also calls a `human-approval-decision` webhook path. Review of the supplied main `Wazuh - Security Alert Ingestion` export confirms that the handler is embedded in that workflow, including approval validation and audit-related logic. The webhook node has no node-level authentication configured in the supplied export; verify that an authenticated gateway or reverse proxy protects it and test direct access.
+The dashboard JavaScript also calls a `human-approval-decision` webhook path. Review of the supplied main `Wazuh - Security Alert Ingestion` export confirms that the handler is embedded in that workflow, including approval validation and audit-related logic.
 
-## Security findings from the supplied export
+## Authentication and authorization status
 
-- The five webhook nodes in this export had no authentication configured in their node parameters.
-- Browser requests using same-origin credentials do not, by themselves, authenticate an n8n webhook.
-- Approval history, incident details, pending approvals, and report retrieval can expose sensitive information.
-- Report download accepts an incident identifier and must be protected against insecure direct object reference (IDOR) and cross-incident access.
-- The S3 retrieval node uses an Assume Role credential reference; verify least privilege to the required report bucket/prefix.
-- Validate analyst identity server-side. Do not trust a client-supplied analyst name or role.
-- Record approval/rejection, authenticated actor, timestamp, reason, incident ID, and decision scope in an append-only or otherwise protected audit record.
+The project owner reports that dashboard login credentials and webhook/API authentication are part of the intended secured configuration. Authentication was disabled or bypassed in the controlled workflow-testing setup.
 
-## Required deployment controls
+The supplied workflow exports show that the five dashboard API webhook nodes and the human-approval decision webhook do not have node-level authentication configured. The exports alone cannot establish whether an external authenticated reverse proxy, API gateway, or other access layer protected them in the intended deployment. Treat that protection as owner-reported, not independently verified by the exported JSON.
 
-Before exposing these routes:
+A dashboard login does not automatically prove that each backend API route is authenticated. Likewise, authentication does not replace authorization: report retrieval and approval operations must enforce the caller's permission for the specific incident.
 
-1. Put the dashboard/API behind an authenticated access layer or implement strong authentication and authorization at the webhook.
-2. Enforce role-based access for analyst, approver, and administrator operations.
-3. Bind each report request to an authorized incident and permitted report stage.
-4. Validate incident IDs and reject unknown or unauthorized records.
-5. Add CSRF protections where browser session authentication is used.
-6. Apply rate limits, request-size limits, and safe error responses.
-7. Restrict CORS and network exposure to the intended origins.
-8. Log access and decision events without logging secrets or full sensitive telemetry.
-9. Test direct URL access, changed incident IDs, unauthenticated requests, and replayed decisions.
+## Required verification before future exposure
 
-This page records findings from the export, not a claim that these controls have already been implemented.
+1. Confirm the authenticated gateway/reverse-proxy configuration or enable authentication directly on every externally reachable webhook.
+2. Test each route directly, including bypass attempts that target the n8n webhook URL rather than the dashboard.
+3. Enforce role-based access for analyst, approver, and administrator operations.
+4. Bind each report request to an authorized incident and permitted report stage.
+5. Validate incident IDs and reject unknown or unauthorized records.
+6. Derive actor identity from trusted server-side authentication context; do not trust a client-supplied analyst name or role.
+7. Add CSRF protections where browser session authentication is used.
+8. Apply rate limits, request-size limits, and safe error responses.
+9. Restrict CORS and network exposure to the intended origins.
+10. Log access and decision events without logging secrets or full sensitive telemetry.
+11. Test changed incident IDs, unauthenticated requests, unauthorized cross-incident access, and replayed decisions.
+
+This page records a distinction between owner-reported intended controls and what is visible in the supplied exports. It does not claim that these controls have been independently security-tested end to end.
