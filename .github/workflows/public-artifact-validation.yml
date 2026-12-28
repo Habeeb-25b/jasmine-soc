@@ -3,7 +3,10 @@ name: Validate public workflow artifacts
 on:
   push:
     paths:
-      - "workflows/exports/**"
+      - "workflows/**"
+      - "docs/**"
+      - "evidence-upload/**"
+      - "README.md"
       - ".github/workflows/public-artifact-validation.yml"
   pull_request:
     paths:
