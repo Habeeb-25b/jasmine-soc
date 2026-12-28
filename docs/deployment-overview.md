@@ -21,6 +21,10 @@ The project environment discussed for JASMINE SOC includes:
 
 This page is an overview, not a reproducible deployment guide. It intentionally omits account IDs, public IP addresses, private hostnames, credentials, and unverified infrastructure details.
 
+## Backup and recovery clarification
+
+The project owner reports maintaining a separate EC2 instance for backup purposes. The repository does not currently document the backup contents, synchronization method, retention, restore procedure, or a successful recovery test. Treat this as reported backup infrastructure only; do not describe it as high availability, automatic failover, or proven disaster recovery.
+
 ## Logical deployment boundaries
 
 1. **EC2 / Docker:** hosts the n8n workflow service.
