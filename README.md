@@ -26,6 +26,22 @@ The diagram presents the platform's logical components and integrations. Refer t
 
 ### Wazuh Dashboard
 
+![JASMINE SOC Wazuh Dashboard](docs/screenshots/wazuh-dashboard.png.JPG)
+
+### Main SOC workflow — ingestion
+
+![Main SOC workflow — ingestion](docs/screenshots/main-soc-01-ingestion.png)
+
+### Main SOC workflow — investigation
+
+![Main SOC workflow — investigation](docs/screenshots/main-soc-02-investigation.png)
+
+### Main SOC workflow — decision routing
+
+![Main SOC workflow — decision routing](docs/screenshots/main-soc-03-decision-routing.png)
+
+## Wazuh Dashboard
+
 ![JASMINE SOC Wazuh Dashboard](docs/wazuh-dashboard.png.JPG)
 
 ## High-level architecture
