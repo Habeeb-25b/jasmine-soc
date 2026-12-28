@@ -1,13 +1,15 @@
 # Sanitized n8n Reference Exports
 
-These files are sanitized reference copies, not ready-to-run deployments. Production workflows are not modified. A GitHub Actions check parses the JSON and checks inactive state, credential/pinned-data removal, and common secret/private-IP patterns on changes to this folder.
+These files are sanitized reference copies, not ready-to-run deployments. Production workflows are not modified. A GitHub Actions check parses all published `*.sanitized.json` exports and checks inactive state, credential/pinned-data removal, and common secret/private-IP patterns.
 
-## Available exports
+## Published complete exports
 
 | File | Source workflow | Structure preserved | Publication handling |
 |---|---|---:|---|
 | [wazuh-alert-ingestion.sanitized.json](wazuh-alert-ingestion.sanitized.json) | Wazuh - Security Alert Ingestion | 95 nodes / 85 connection groups | Inactive; pinned data removed; credential references and instance-specific workflow/table/endpoint identifiers replaced with placeholders. |
 | [analyst-approval-dashboard-api.sanitized.json](analyst-approval-dashboard-api.sanitized.json) | AI SOC – Analyst Approval Dashboard API | 21 nodes / 16 connection groups | Inactive; credential references, node/webhook IDs, project paths and Data Table IDs removed/replaced. |
+
+**Publication scope:** 2 complete sanitized workflow exports. The repository does not claim to contain every workflow used by the live platform.
 
 ## Import notes
 
@@ -20,4 +22,10 @@ These files are sanitized reference copies, not ready-to-run deployments. Produc
 
 ## Not yet included
 
-INITIAL (8-node) and Discord notification (6-node) workflow JSON were supplied inline in an earlier conversation, and the FINAL workflow JSON was supplied in chat in sections. However, these raw message bodies are not available as standalone Library files in the current publication workspace for byte-for-byte re-reading and revalidation. The FINAL report HTML Code-node source is included separately under [snippets/](../snippets/README.md); it is not a full workflow export. The approval-decision webhook is included within the main ingestion workflow, not a separate export. No full workflow JSON has been reconstructed from summaries, screenshots, or node-code fragments.
+The complete INITIAL (8-node) and Discord notification (6-node) workflow JSON were supplied inline in an earlier conversation, and the FINAL workflow JSON was supplied in chat in sections. Those complete raw message bodies are not available as standalone source files in the current publication workspace for fresh byte-for-byte review and sanitization. The FINAL report HTML Code-node source is published separately under [snippets/](../snippets/README.md); it is not a full workflow export. The approval-decision webhook is included within the main ingestion workflow, not a separate export.
+
+No full workflow JSON has been reconstructed from summaries, screenshots, partial code, or guessed node settings. Publishing fabricated or incomplete exports as complete workflows would be misleading and unsafe.
+
+## Release gate
+
+This export folder is published and its automated checks are intended to catch common accidental disclosures. Passing CI is not a substitute for a full secret scan of Git history, n8n import testing, live authentication testing, or end-to-end validation. See the [release checklist](../../docs/release-checklist.md) and [known gaps](../../docs/validation-and-known-gaps.md).
