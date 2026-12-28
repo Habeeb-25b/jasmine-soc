@@ -132,13 +132,22 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 │   ├── validation-and-known-gaps.md
 │   ├── testing-checklist.md
 │   └── screenshots/
+├── .github/
+│   └── workflows/
+│       └── public-artifact-validation.yml
+├── SECURITY.md
+├── CONTRIBUTING.md
 └── workflows/
-    └── README.md
+    ├── README.md
+    └── exports/
+        ├── README.md
+        ├── wazuh-alert-ingestion.sanitized.json
+        └── analyst-approval-dashboard-api.sanitized.json
 ```
 
 ## Security and publication policy
 
-This public repository intentionally excludes production n8n exports until each export has been sanitized and re-import tested. Do not commit AWS keys, role/session credentials, Discord webhook URLs, n8n credential references, encryption keys, raw telemetry, incident PDFs, private hostnames, internal IPs, or operational IDs.
+This public repository excludes raw production n8n exports. It includes two inactive, sanitized reference exports; they are templates, not ready-to-run deployments. Review [the export notes](workflows/exports/README.md) before importing them. Do not commit AWS keys, role/session credentials, Discord webhook URLs, n8n credential references, encryption keys, raw telemetry, incident PDFs, private hostnames, internal IPs, or operational IDs.
 
 If a credential was exposed, revoke or rotate it. Removing it from a later commit does not invalidate the old copy in Git history.
 
