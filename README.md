@@ -22,6 +22,12 @@ The platform is designed to help an analyst move from a security alert to a stru
 
 The diagram presents the platform's logical components and integrations. Refer to the deployment and integration notes below for component-specific status and caveats.
 
+## Platform screenshots
+
+### Wazuh Dashboard
+
+![JASMINE SOC Wazuh Dashboard](docs/wazuh-dashboard.png.JPG)
+
 ## High-level architecture
 
 ```text
