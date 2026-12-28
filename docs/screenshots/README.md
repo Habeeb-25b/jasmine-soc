@@ -1,6 +1,6 @@
 # JASMINE SOC — Screenshots
 
-This directory contains screenshots of the actual JASMINE SOC environment and its separate n8n workflows. Long workflows are split into readable sections rather than compressed into one tiny image.
+This directory contains selected screenshots captured from the JASMINE SOC environment and its separate n8n workflows. Long workflows were documented in multiple sections where screenshots were available. The public repository does not contain every original workflow screenshot.
 
 ## Wazuh monitoring
 
@@ -11,6 +11,8 @@ This directory contains screenshots of the actual JASMINE SOC environment and it
 - `main-soc-01-ingestion.png` — ingestion overview.
 - `main-soc-03.3-decision-routing.png` — decision-routing detail 3.
 
+These are the two Main SOC workflow screenshots currently retained in the public repository. Five additional workflow screenshots were removed because they displayed an internal private IP address or internal n8n workflow identifiers. The two retained images are selected views, not a complete visual representation of the Main SOC workflow. Do not infer missing workflow sections from these screenshots.
+
 ## Separate report-generation workflow
 
 - `report-generation-initial.png` — initial report-generation workflow.
@@ -20,10 +22,18 @@ This directory contains screenshots of the actual JASMINE SOC environment and it
 
 - `dicord_notification.jpg` — Discord notification screenshot.
 
-Only add screenshots captured from the real environment. Redact credentials, webhook URLs, tokens, private IP addresses, host identifiers, and sensitive incident data before committing.
+## Analyst dashboard evidence
 
-The README at the repository root embeds the screenshots for portfolio viewing. API integration details remain documented separately in `docs/integrations.md`; API screenshots are not required.
+The six dashboard screenshots are stored separately under [evidence-upload/dashboard](../../tree/main/evidence-upload/dashboard).
+
+## Report artifacts
+
+The INITIAL and FINAL incident report PDFs are stored separately under [evidence-upload/reports](../../tree/main/evidence-upload/reports).
+
+Only add screenshots captured from the real environment. Redact credentials, webhook URLs, tokens, private IP addresses, host identifiers, workflow identifiers, and sensitive incident data before committing.
+
+API integration details remain documented separately in `docs/integrations.md`; API screenshots are not required.
 
 ## Publication note
 
-Five workflow screenshots that displayed an internal private IP address or internal n8n workflow identifiers were removed from the public repository. Keep internal endpoint addresses, hostnames, and workflow identifiers out of future screenshots; use a redacted capture before publishing.
+The five removed Main SOC workflow screenshots should only be restored if clean, redacted originals are available and reviewed. Do not recreate or approximate screenshots to fill the gaps.
