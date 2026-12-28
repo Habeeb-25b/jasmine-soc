@@ -73,11 +73,19 @@ The diagram is a logical trust-boundary view, not a verified network topology. T
 
 ### Main SOC workflow — selected screenshots
 
-The public repository currently includes two retained screenshots from the Main SOC workflow: the ingestion overview and decision-routing detail. Five additional workflow screenshots were removed from the public repository because they exposed internal private IP addresses or n8n workflow identifiers. These two images therefore represent selected sections, not the complete workflow.
+The repository includes six screenshots covering the Main SOC workflow's ingestion, investigation, and decision-routing stages. The decision-routing stage is shown across its overview and three subsections. These are selected workflow views, not a substitute for the full workflow reference.
 
-![Main SOC workflow — ingestion overview](docs/screenshots/main-soc-01-ingestion.png)
+![Main SOC workflow — ingestion overview.](docs/screenshots/main-soc-01-ingestion.png)
 
-![Main SOC workflow — decision-routing detail 3](docs/screenshots/main-soc-03.3-decision-routing.png)
+![Main SOC workflow — investigation stage.](docs/screenshots/main-soc-02-investigation.png)
+
+![Main SOC workflow — decision-routing overview.](docs/screenshots/main-soc-03-decision-routing.png)
+
+![Main SOC workflow — decision-routing section 3.1.](docs/screenshots/main-soc-03.1-decision-routing.png)
+
+![Main SOC workflow — decision-routing section 3.2.](docs/screenshots/main-soc-03.2-decision-routing.png)
+
+![Main SOC workflow — decision-routing section 3.3.](docs/screenshots/main-soc-03.3-decision-routing.png)
 
 ### Report generation
 ![Initial report workflow](docs/screenshots/report-generation-initial.png)
