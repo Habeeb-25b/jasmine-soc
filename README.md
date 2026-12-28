@@ -111,6 +111,7 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 - [Validation findings and known gaps](docs/validation-and-known-gaps.md)
 - [Verification checklist](docs/testing-checklist.md)
 - [Screenshots](docs/screenshots/README.md)
+- [Future roadmap: AI-assisted low-severity alert handling](docs/future-roadmap.md)
 - [Public release checklist](docs/release-checklist.md)
 - [Security policy](SECURITY.md)
 - [Contribution guidelines](CONTRIBUTING.md)
