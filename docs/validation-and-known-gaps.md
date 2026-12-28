@@ -1,0 +1,56 @@
+# Validation Findings and Known Gaps
+
+This register captures issues identified while reviewing the supplied n8n workflow exports. It separates observed configuration from items that still require live testing.
+
+## Main alert-ingestion workflow
+
+| Area | Finding | Required verification |
+|---|---|---|
+| Alert validation | The supplied export's `Validate Wazuh Alert` condition appeared to combine a numeric rule-ID conversion with a date/time not-empty operator. | Inspect the actual n8n condition type and test valid, missing, and malformed rule IDs. |
+| VirusTotal lookup | The file-hash request can form a path using a hash value. | Confirm the branch skips lookup when the hash is absent or malformed; test that no `undefined` lookup is sent. |
+| Threat intelligence | Private IPs are skipped and provider availability is conditional. | Document only the providers actually configured and test timeout/error behavior. |
+| Correlation | The workflow uses host/time context and evidence weighting. | Confirm correlation is described as contextual evidence, not proof of causation. |
+| Data handling | Export includes environment-specific IDs, pinned/sample telemetry, and internal references. | Keep raw export private; sanitize and import-test any public copy. |
+
+## Analyst dashboard API
+
+| Area | Finding | Required verification |
+|---|---|---|
+| Webhook authentication | Five webhook nodes in the supplied export had no node-level authentication configured. | Confirm an authenticated reverse proxy/API gateway or equivalent protects every route; test direct access. |
+| Decision handler | Dashboard code calls `human-approval-decision`; handler was not included in this API export. | Locate and review the handler, its authentication, authorization, validation, and audit writes. |
+| Report download | Incident ID is used to locate a report record before S3 retrieval. | Enforce server-side incident-level authorization and test IDOR attempts. |
+| Analyst identity | UI fields are not a trusted identity source. | Derive actor identity from authenticated server-side context. |
+| S3 permissions | Export references an Assume Role credential. | Confirm least-privilege access to only the required bucket/prefix. |
+
+## FINAL report generator
+
+| Area | Finding | Required verification |
+|---|---|---|
+| HTML nodes | Two consecutive report HTML code nodes are connected. | Confirm why both are needed and validate the data contract at each boundary. |
+| Disconnected node | `Convert to File` has no downstream connection. | Remove only after confirming it is obsolete, or reconnect it if intended. |
+| PDF response | Gotenberg HTTP Request feeds the S3 upload node. | Confirm the HTTP response is PDF binary and that the correct binary property reaches S3. |
+| Approval sorting | Approval/audit rows are sorted by timestamps to derive latest state. | Test missing, invalid, and equal timestamps and multiple decision records. |
+| Missing approval | Report generation can still produce a FINAL report with an explicit missing-approval outcome. | Confirm downstream policy permits this and that the report cannot imply approval. |
+| Repeated runs | The object key is deterministic while the metadata report ID includes a timestamp. | Decide whether reruns overwrite an object or should create immutable versioned keys. |
+| Upload metadata | Metadata is inserted after S3 upload. | Test upload failure, partial failure, retry, duplicate metadata, and reconciliation. |
+
+## Cross-workflow and operational items
+
+- Confirm the INITIAL report workflow and FINAL report workflow use compatible report metadata schemas.
+- Confirm the main workflow invokes the correct report child workflow and passes a stable incident ID.
+- Confirm the approval-decision handler is present and connected to the dashboard.
+- Confirm Discord webhook secrets are rotated if exposed in any shared export or screenshot.
+- Confirm notification payloads do not contain raw telemetry, credentials, or unnecessary personal data.
+- Confirm n8n webhook endpoints are not publicly reachable without authentication.
+- Confirm backups, workflow versioning, error alerting, and recovery procedures.
+
+## Status language
+
+Use these terms precisely:
+
+- **Observed in export:** present in the supplied workflow JSON.
+- **Configured:** present in the current deployed service configuration.
+- **End-to-end tested:** verified by a recorded test from source to destination.
+- **Production-hardened:** security, availability, monitoring, recovery, and access controls have been tested and reviewed.
+
+A workflow export alone establishes only the first category. Do not describe a feature as production-ready based solely on node presence.
