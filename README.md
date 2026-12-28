@@ -16,6 +16,12 @@ The platform is designed to help an analyst move from a security alert to a stru
 - **Separation of duties:** investigation, notification, report storage, and analyst review are distinct functions.
 - **Credential hygiene:** cloud services should use IAM-based access where supported; secrets must not be committed to source control.
 
+## Architecture diagram
+
+![JASMINE SOC architecture](docs/architecture.png)
+
+The diagram presents the platform's logical components and integrations. Refer to the deployment and integration notes below for component-specific status and caveats.
+
 ## High-level architecture
 
 ```text
