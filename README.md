@@ -124,6 +124,8 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 
 - [System overview](docs/system-overview.md)
 - [Workflow catalog and export policy](workflows/README.md)
+- [Detailed workflow catalogue and recovery notes](workflows/WORKFLOW-CATALOGUE.md)
+- [Deployment overview](docs/deployment-overview.md)
 - [Sanitized workflow exports](workflows/exports/README.md)
 - [n8n Code-node snippets](workflows/snippets/README.md)
 - [Report lifecycle](docs/report-lifecycle.md)
