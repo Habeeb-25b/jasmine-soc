@@ -1,6 +1,6 @@
 # n8n Workflow Catalog
 
-This directory documents the n8n workflows that make up the JASMINE SOC automation layer. Two inactive, sanitized reference exports are available under [exports/](exports/README.md). Production workflows remain unchanged in the n8n environment; remaining exports are withheld until their complete source files can be validated and sanitized.
+This directory documents the n8n workflows that make up the JASMINE SOC automation layer. Two inactive, sanitized reference exports are available under [exports/](exports/README.md), and a reviewed FINAL report Code-node snippet is available under [snippets/](snippets/README.md). Production workflows remain unchanged in the n8n environment; remaining full exports are withheld until their exact source can be revalidated and sanitized.
 
 ## Reviewed workflows
 
