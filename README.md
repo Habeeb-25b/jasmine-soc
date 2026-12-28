@@ -21,9 +21,43 @@ The objective is to help an analyst move from an alert to a structured, traceabl
 
 ## Architecture
 
-![JASMINE SOC architecture](docs/architecture.png)
+```mermaid
+flowchart LR
+  subgraph EP["Endpoint trust boundary"]
+    WIN["Windows endpoint\nWazuh Agent · Sysmon · Security Events"]
+  end
+  subgraph WZ["Monitoring trust boundary"]
+    WAZ["Wazuh Manager · Indexer · Dashboard"]
+  end
+  subgraph ORCH["Orchestration trust boundary"]
+    N8N["n8n in Docker on AWS EC2"]
+    GOT["Gotenberg / Chromium\n(if deployed)"]
+    N8N --> GOT
+  end
+  subgraph AWS["AWS managed-service boundary"]
+    BR["Amazon Bedrock\nDeepSeek V3.2"]
+    S3["Amazon S3\nReport artifacts"]
+  end
+  subgraph EXT["External service boundary"]
+    DIS["Discord notifications"]
+  end
+  subgraph HUMAN["Analyst boundary"]
+    AN["Analyst dashboard\nHuman review / approval"]
+  end
+  WIN -->|"Endpoint telemetry"| WAZ
+  WAZ -->|"Alert transport\n(details not inferred)"| N8N
+  N8N -->|"Model invocation"| BR
+  N8N -->|"PDF report storage"| S3
+  N8N -->|"Notifications"| DIS
+  N8N -->|"Review / approval interface"| AN
+  AN -->|"Decision"| N8N
+```
 
-The diagram is a logical architecture view. See [deployment boundaries](docs/deployment-overview.md), [integrations](docs/integrations.md), and [known limitations](docs/validation-and-known-gaps.md) before treating every component as production-hardened.
+**Diagram notes:** Wazuh is shown as a separate monitoring trust boundary. The repository does not establish that Wazuh shares the n8n Docker host or network. Bedrock and S3 are AWS managed services, not containers on the EC2 host. Discord is external. Gotenberg is shown as part of the report path only where deployed; its network isolation must be verified separately.
+
+
+
+The diagram is a logical trust-boundary view, not a verified network topology. The EC2 deployment is being decommissioned; this is an offline portfolio architecture, not a currently running service. See [deployment boundaries](docs/deployment-overview.md), [integrations](docs/integrations.md), and [known limitations](docs/validation-and-known-gaps.md) before treating every component as production-hardened.
 
 ## Demonstrated platform screenshots
 
