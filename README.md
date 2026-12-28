@@ -58,6 +58,12 @@ flowchart LR
 
 
 
+### Original architecture diagram
+
+The original project architecture illustration is retained below as a historical visual reference. Where it differs from the updated trust-boundary diagram above, use the updated diagram and current deployment documentation as the authoritative description.
+
+![Original JASMINE SOC architecture diagram](docs/architecture.png)
+
 The diagram is a logical trust-boundary view, not a verified network topology. The EC2 deployment is being decommissioned; this is an offline portfolio architecture, not a currently running service. See [deployment boundaries](docs/deployment-overview.md), [integrations](docs/integrations.md), and [known limitations](docs/validation-and-known-gaps.md) before treating every component as production-hardened.
 
 ## Demonstrated platform screenshots
