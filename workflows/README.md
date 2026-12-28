@@ -1,65 +1,66 @@
 # n8n Workflow Catalog
 
-This directory documents the n8n workflows that make up the JASMINE SOC automation layer. Two inactive, sanitized reference exports are available under [exports/](exports/README.md), and a reviewed FINAL report Code-node snippet is available under [snippets/](snippets/README.md). Production workflows remain unchanged in the n8n environment; remaining full exports are withheld until their exact source can be revalidated and sanitized.
+This directory documents the n8n workflows that make up the JASMINE SOC automation layer. Two complete inactive sanitized reference exports are published under [exports/](exports/README.md). A FINAL report HTML Code-node snippet is published under [snippets/](snippets/README.md). These are portfolio artifacts, not a ready-to-run deployment.
 
-## Reviewed workflows
+For a component-by-component evidence inventory, see the [workflow catalogue](WORKFLOW-CATALOGUE.md).
 
-| Workflow | Responsibility | Review notes |
+## Reviewed and published workflow exports
+
+| Workflow | Responsibility | Public artifact |
 |---|---|---|
-| `Wazuh - Security Alert Ingestion` | Alert intake, normalization, enrichment, correlation, AI investigation, deterministic checks, routing | 95 nodes in the supplied export. Includes VirusTotal hash lookup and evidence guardrails. |
-| `AI SOC – Analyst Approval Dashboard API` | Analyst dashboard HTML, pending approvals, approval history, incident details, report retrieval | 21 nodes. Webhook authentication and incident-level authorization require deployment verification. |
-| `JASMINE SOC - INITIAL Report Generator` | Initial incident report generation | Reviewed from previously supplied workflow material; refer to report lifecycle notes. |
-| `JASMINE SOC - FINAL Report Generator` | Final report with approval and audit context; HTML-to-PDF; S3 upload; report metadata persistence | Complete export reviewed. Includes a disconnected `Convert to File` node and other items in the known-gaps register. |
-| Discord notification workflow | Operational notifications | A supplied workflow screenshot shows the Discord notification path; a complete standalone JSON export is not available in the Library for validation. Rotate any webhook credential that was exposed in shared/exported material. |
+| Wazuh - Security Alert Ingestion | Alert intake, normalization, enrichment, correlation, investigation, deterministic checks, routing, approval and audit paths | [95-node sanitized reference export](exports/wazuh-alert-ingestion.sanitized.json) |
+| AI SOC – Analyst Approval Dashboard API | Dashboard HTML, pending approvals, approval history, incident details and report retrieval | [21-node sanitized reference export](exports/analyst-approval-dashboard-api.sanitized.json) |
 
-The dashboard calls a `human-approval-decision` webhook path. Review of the supplied 95-node `Wazuh - Security Alert Ingestion` export confirms that this webhook and its approval-validation/audit path are embedded in the main ingestion workflow; it is not a separate workflow export. The webhook node itself has no n8n authentication configured in the supplied export, so an authenticated reverse proxy/gateway or equivalent control must be verified before exposure.
+Both public JSON files are inactive sanitized templates. Recreate credentials, Data Tables, IDs, URLs and network controls before importing into a non-production instance.
 
-The main ingestion export also contains a child-workflow call named `JASMINE SOC – Email Notification` with an `analyst_email` input. Separate supplied evidence shows a six-node Discord notification workflow. The live mapping between these two pieces has not been verified; the repository does not claim that the email-named child call invokes Discord.
+## Other workflow components evidenced by the project
+
+### INITIAL report generator
+
+The project contains an INITIAL PDF artifact, report-generation screenshots, and a child-workflow call reference in the main ingestion workflow. The full standalone INITIAL workflow JSON is not currently included as a validated public export.
+
+### FINAL report generator
+
+The project contains a FINAL PDF artifact, report-generation screenshots, and a corrected FINAL report HTML Code-node source in [snippets/](snippets/README.md). The Code-node constructs report HTML; it is not a complete n8n workflow export. It does not contain all upstream data retrieval, Gotenberg conversion, S3 upload, or report-metadata persistence nodes.
+
+The documented report path uses HTML rendering, Gotenberg/Chromium conversion, Amazon S3 storage, and n8n Data Table metadata.
+
+### Discord notifications and email notification child
+
+Discord notification behavior is evidenced by the published Discord screenshot and project workflow records. Separately, the main ingestion export contains an Execute Workflow call named "JASMINE SOC – Email Notification" with mapped incident and notification fields. The available artifacts do not establish that this email-named child is the same workflow as the Discord notification workflow.
+
+The standalone Discord notification workflow JSON and standalone email child JSON are not published as complete validated exports. Do not infer one from the other.
+
+## Human approval path
+
+The dashboard references a human-approval-decision route. Review of the supplied main ingestion export confirms that the approval webhook and its validation/audit path are embedded in the main ingestion workflow; they are not a separate workflow export. The webhook node itself has no n8n authentication configured in the supplied export. Verify an authenticated reverse proxy/gateway or equivalent control before exposing it.
 
 ## Main ingestion workflow — observed responsibilities
 
-The supplied export contains logic for Wazuh alert validation and normalization, duplicate handling, persistence to n8n Data Tables, extraction of process/account/logon/session/network evidence, conditional VirusTotal file-hash lookup, correlation, and deterministic guardrail results.
+The supplied main export contains logic for Wazuh alert validation and normalization, duplicate handling, persistence to n8n Data Tables, process/account/logon/session/network evidence extraction, conditional VirusTotal file-hash lookup, correlation, deterministic guardrail results, approval routing, and child-workflow calls.
 
-The workflow distinguishes evidence from inference. Correlation is contextual support, not proof of causation. A missing field is not evidence that an event did not occur.
-
-## Final report workflow — observed path
-
-1. Receive an `incident_id` from another workflow.
-2. Retrieve the correlated incident record, human approval records, and approval audit history.
-3. Merge those records and construct FINAL report context.
-4. Generate HTML report content.
-5. Submit HTML to the Gotenberg Chromium conversion endpoint.
-6. Upload the returned file to Amazon S3 using an Assume Role credential.
-7. Insert report metadata into `Wazuh_Incident_Reports`.
-
-The report context explicitly defaults response execution to `NOT_YET_SUPPLIED`; an approval decision must not be described as proof that a response action executed.
+Correlation is contextual support, not proof of causation. A missing field is not evidence that an event did not occur.
 
 ## Export and publication policy
 
 Do not commit raw n8n exports. Before publishing an export:
 
-1. Export the current workflow from n8n.
-2. Remove secret values, credential IDs/references where sensitive, authentication headers, webhook tokens, pinned execution data, and environment-specific URLs.
-3. Replace account identifiers, bucket names, workflow IDs, Data Table IDs, project IDs, instance fingerprints, private IPs, hostnames, and usernames with neutral placeholders.
-4. Review every node parameter, expression, code node, sticky note, and embedded HTML/JavaScript.
-5. Confirm that no raw endpoint telemetry, incident data, or personal data remains.
-6. Validate JSON syntax and import the sanitized copy into a non-production test instance.
-7. Document the tested workflow version and known limitations.
+1. Remove secret values, credential references where sensitive, authentication headers, webhook tokens, pinned execution data, and environment-specific URLs.
+2. Replace account identifiers, bucket names, workflow IDs, Data Table IDs, project IDs, private IPs, hostnames, and usernames with neutral placeholders.
+3. Review every node parameter, expression, code node, sticky note, and embedded HTML/JavaScript.
+4. Confirm that no raw endpoint telemetry, incident data, or personal data remains.
+5. Validate JSON syntax and import the sanitized copy into a non-production test instance.
+6. Document the tested workflow version and known limitations.
 
 A sanitized export is not automatically safe merely because credential values are stored separately by n8n.
 
-## Why remaining exports are not included yet
-
-The supplied Library currently contains the complete main ingestion and analyst dashboard API exports, plus FINAL report-generation JavaScript, but no complete standalone INITIAL/FINAL report-generator JSON or standalone Discord notification workflow JSON that can be validated as an n8n export. The dashboard/API review also identified authorization questions that must be resolved before presenting the workflow JSON as a safe reusable template. Screenshots and workflow documentation provide evidence of the workflow structure without publishing unreviewed operational details.
-
 ## Future artifact layout
 
-When safe, reviewed exports are ready, use descriptive filenames such as:
+If the exact standalone source exports become available for fresh review, use descriptive filenames such as:
 
-- `wazuh-alert-ingestion.sanitized.json`
-- `analyst-approval-dashboard-api.sanitized.json`
-- `initial-report-generator.sanitized.json`
-- `final-report-generator.sanitized.json`
-- `discord-notification.sanitized.json`
+- initial-report-generator.sanitized.json
+- final-report-generator.sanitized.json
+- discord-notification.sanitized.json
+- email-notification.sanitized.json
 
-Never include credentials or production environment values in example files.
+Never create a purported original workflow export from screenshots, architecture notes, partial Code-node source, or guessed node settings.
