@@ -9,6 +9,7 @@ This register captures issues identified while reviewing the supplied n8n workfl
 | Alert validation | The supplied export's `Validate Wazuh Alert` condition appeared to combine a numeric rule-ID conversion with a date/time not-empty operator. | Inspect the actual n8n condition type and test valid, missing, and malformed rule IDs. |
 | VirusTotal lookup | The file-hash request can form a path using a hash value. | Confirm the branch skips lookup when the hash is absent or malformed; test that no `undefined` lookup is sent. |
 | Threat intelligence | Private IPs are skipped and provider availability is conditional. | Document only the providers actually configured and test timeout/error behavior. |
+| Notification dependency | The main ingestion export contains a child-workflow call named `Email Notification` and passes an `analyst_email` field. Separate supplied evidence shows a Discord notification workflow. | Verify the intended target workflow and actual notification path in the live n8n instance. Do not infer that a separate email workflow exists or that the Discord workflow is wired to this call. |
 | Correlation | The workflow uses host/time context and evidence weighting. | Confirm correlation is described as contextual evidence, not proof of causation. |
 | Data handling | Export includes environment-specific IDs, pinned/sample telemetry, and internal references. | Keep raw export private; sanitize and import-test any public copy. |
 
@@ -40,6 +41,7 @@ This register captures issues identified while reviewing the supplied n8n workfl
 - Confirm the main workflow invokes the correct report child workflow and passes a stable incident ID.
 - Confirm the dashboard's `human-approval-decision` route reaches the handler in the main ingestion workflow and is protected by verified authentication and authorization.
 - Confirm Discord webhook secrets are rotated if exposed in any shared export or screenshot.
+- Reconcile the email-named notification child-workflow call in the main export with the separate Discord notification workflow shown in the supplied evidence.
 - Confirm notification payloads do not contain raw telemetry, credentials, or unnecessary personal data.
 - Confirm n8n webhook endpoints are not publicly reachable without authentication.
 - Confirm backups, workflow versioning, error alerting, and recovery procedures.
