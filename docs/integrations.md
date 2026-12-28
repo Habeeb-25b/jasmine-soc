@@ -32,6 +32,8 @@ Expected notification categories include:
 
 Discord should not be treated as the source of truth for incident records. Keep messages concise and avoid raw telemetry, credentials, and unnecessary personal or endpoint information.
 
+**Workflow-mapping note:** the supplied main ingestion export contains a child-workflow call whose cached name is `JASMINE SOC – Email Notification` and whose input mapping includes `analyst_email`. Separate supplied evidence shows a Discord notification workflow. The exact live child-workflow target and whether the Discord flow is invoked by the main workflow have not been verified. Do not assume the email-named call is the Discord workflow.
+
 ## Gotenberg HTTP API
 
 **Purpose:** convert HTML report content to PDF using Gotenberg's Chromium service.
