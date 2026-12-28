@@ -1,5 +1,11 @@
 # Deployment Overview
 
+## Current deployment status
+
+The EC2-hosted environment is being shut down/decommissioned. This repository should therefore be treated as an offline engineering portfolio, not as a currently running SOC service. The configuration below records the project's known deployment shape; it is not evidence that those services remain online.
+
+Terminating EC2 does not automatically delete independent AWS resources such as EBS volumes/snapshots, S3 objects/buckets, IAM roles/policies, or Elastic IP allocations. Review each resource separately and preserve required reports/backups before deleting it. Rotate or revoke any credentials or webhook secrets that may have been exposed.
+
 ## Known deployment shape
 
 The project environment discussed for JASMINE SOC includes:
