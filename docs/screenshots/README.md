@@ -9,9 +9,6 @@ This directory contains screenshots of the actual JASMINE SOC environment and it
 ## Main SOC workflow
 
 - `main-soc-01-ingestion.png` — ingestion overview.
-- `main-soc-1.1-ingestion.png` — ingestion detail.
-- `main-soc-02-investigation.png` — investigation section.
-- `main-soc-03-decision-routing.png` — decision-routing overview.
 - `main-soc-03.1-decision-routing.png` — decision-routing detail 1.
 - `main-soc-03.2-decision-routing.png` — decision-routing detail 2.
 - `main-soc-03.3-decision-routing.png` — decision-routing detail 3.
@@ -28,3 +25,7 @@ This directory contains screenshots of the actual JASMINE SOC environment and it
 Only add screenshots captured from the real environment. Redact credentials, webhook URLs, tokens, private IP addresses, host identifiers, and sensitive incident data before committing.
 
 The README at the repository root embeds the screenshots for portfolio viewing. API integration details remain documented separately in `docs/integrations.md`; API screenshots are not required.
+
+## Publication note
+
+Three workflow screenshots that displayed an internal private IP address were removed from the public repository. Keep internal endpoint addresses and hostnames out of future screenshots; use a redacted capture before publishing.
