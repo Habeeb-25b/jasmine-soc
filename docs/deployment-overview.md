@@ -48,3 +48,33 @@ This page is an overview, not a reproducible deployment guide. It intentionally 
 ## Reproducibility
 
 A complete deployment guide requires sanitized, current configuration details and tested commands. Do not copy live environment files, n8n credential data, AWS account identifiers, or webhook URLs into this public repository. Add exact deployment commands only after validating them against the deployed versions.
+
+
+## Report-generation path
+
+The documented report implementation uses HTML rendering, Gotenberg/Chromium for PDF conversion, Amazon S3 for report storage, and n8n Data Table metadata for report discovery:
+
+1. Build report context in n8n.
+2. Render report HTML.
+3. Submit HTML to Gotenberg/Chromium for PDF conversion.
+4. Store the resulting PDF in Amazon S3.
+5. Persist report metadata for dashboard discovery.
+
+The repository contains INITIAL and FINAL PDF samples and a FINAL report HTML Code-node snippet. It does not contain the full standalone INITIAL and FINAL workflow exports.
+
+## Re-deployment requirements
+
+A future deployment would need, at minimum:
+
+- A supported host and pinned container images.
+- Recreated n8n credentials and Data Tables.
+- IAM least-privilege role configuration.
+- Private network boundaries and authenticated ingress.
+- Authenticated dashboard, approval, and report-download routes.
+- Incident-level authorization for report retrieval.
+- Rotated webhook/API credentials.
+- Recreated Wazuh endpoint integrations and alert forwarding.
+- Import and node-by-node validation of the sanitized workflow templates.
+- End-to-end tests using synthetic alerts before activation.
+
+See the [workflow catalogue](../workflows/WORKFLOW-CATALOGUE.md) for the evidence coverage and limits of each workflow component.
