@@ -1,6 +1,6 @@
 # Security and Privacy Controls
 
-This page describes the security principles expected for JASMINE SOC. It is not a certification or an assertion that every control has already been independently audited.
+This page distinguishes intended controls, the controlled testing configuration, and what can be established from the published workflow exports. It is not a certification or an assertion that every control has been independently audited.
 
 ## Identity and access
 
@@ -9,9 +9,11 @@ This page describes the security principles expected for JASMINE SOC. It is not 
 - Do not embed long-lived AWS access keys in n8n nodes, scripts, workflow JSON, or repository files.
 - Restrict access to the n8n editor, Wazuh Dashboard, EC2 host, S3 bucket, and Discord channels.
 - Use separate identities and permissions for administrators, analysts, and automation where practical.
-- Require authentication on every externally reachable n8n webhook. In the supplied exports, the main Wazuh ingest webhook uses header authentication, the human-approval-decision webhook has no node-level authentication, and the five analyst dashboard API webhooks have no node-level authentication. Verify an authenticated gateway or reverse proxy protects the latter routes before exposure.
+- **Webhook authentication:** The project owner reports that authentication is part of the intended secured configuration for the webhook/API routes. Authentication was disabled or bypassed in the controlled workflow-testing configuration. The supplied n8n exports therefore show missing node-level authentication on several routes; they do not, by themselves, prove whether an external authenticated gateway/reverse proxy protected those routes in the intended deployment. Do not describe the routes as independently verified or production-hardened without evidence of the gateway/configuration and direct-access tests.
 - Derive analyst identity and role from trusted server-side authentication context; do not trust identity fields submitted by browser clients.
 - Enforce incident-level authorization on approval history, incident details, and report-download requests to prevent cross-incident access.
+- **Dashboard access:** The project owner reports that dashboard access is protected by login credentials. Login presence alone does not prove that every API route enforces the same authentication or incident-level authorization.
+- **Discord access:** The Discord server is private and invite-restricted according to the project owner. Private membership is an additional access boundary, not a replacement for application-side authorization.
 
 ## Secrets
 
@@ -44,13 +46,17 @@ Store secrets in an approved secret store or protected runtime configuration. Do
 
 ## Discord notifications
 
-Discord is a notification channel, not a secure evidence repository.
+Discord is an external notification channel, not a secure evidence repository.
 
 - Never publish webhook URLs or tokens.
 - Avoid sending raw logs, credentials, personal information, or unnecessary endpoint identifiers.
 - Send concise summaries and controlled report references.
 - Restrict channel membership and review webhook permissions.
 - Review message content before enabling notifications for sensitive incident classes.
+
+## Backup and recovery
+
+The project owner reports maintaining a separate EC2 instance for backup purposes. This repository does not establish the backup contents, synchronization schedule, retention, restoration procedure, or successful recovery test. A separate backup instance must not be described as high availability or proven disaster recovery without failover and restore evidence.
 
 ## Public repository checklist
 
@@ -67,4 +73,4 @@ If a secret is committed, deleting it in a later commit is not sufficient. Revok
 
 ## Operational limitations
 
-Security controls must be verified in the live environment. This document is a baseline for safe operation and publication; it does not claim a penetration test, compliance assessment, or formal security audit has been completed.
+The EC2 environment is being decommissioned. This repository is an offline portfolio record, not evidence of a currently running service. Security controls must be verified in the actual deployment configuration before any future redeployment. This document does not claim a penetration test, compliance assessment, or formal security audit has been completed.
