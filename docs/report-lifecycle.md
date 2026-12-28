@@ -6,7 +6,7 @@ JASMINE SOC separates the initial investigation report from the final report tha
 
 ## Initial report
 
-The initial report is intended to capture the investigation state before final analyst disposition. Its content is derived from the incident and investigation records available to the workflow. The exact fields and report version should be checked against the deployed INITIAL workflow before relying on it as a stable schema.
+The supplied INITIAL workflow screenshot and inline workflow definition show an eight-node path: Execute Workflow Trigger → Get Initial Incident Record → Build Initial Report Context → Build Initial Report HTML → Convert to File → Gotenberg HTTP Request → S3 upload → Insert report metadata row. The workflow is intended to capture the investigation state before final analyst disposition. Its content is derived from the incident and investigation records available to the workflow. The exact fields and report version should be checked against the deployed INITIAL workflow before relying on it as a stable schema. A standalone INITIAL JSON export is not included in this repository.
 
 ## Final report — reviewed workflow behavior
 
