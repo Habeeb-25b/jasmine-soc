@@ -37,7 +37,7 @@ The workflow includes webhook routes for:
 - Incident details.
 - Incident report download.
 
-The dashboard JavaScript also calls a `human-approval-decision` webhook path. That handler was not present in this dashboard API export and must be reviewed as a separate dependency.
+The dashboard JavaScript also calls a `human-approval-decision` webhook path. Review of the supplied main `Wazuh - Security Alert Ingestion` export confirms that the handler is embedded in that workflow, including approval validation and audit-related logic. The webhook node has no node-level authentication configured in the supplied export; verify that an authenticated gateway or reverse proxy protects it and test direct access.
 
 ## Security findings from the supplied export
 
