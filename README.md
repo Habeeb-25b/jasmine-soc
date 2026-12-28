@@ -31,8 +31,9 @@ flowchart LR
   end
   subgraph ORCH["Orchestration trust boundary"]
     N8N["n8n in Docker on AWS EC2"]
-    GOT["Gotenberg / Chromium\n(if deployed)"]
-    N8N --> GOT
+    GOT["Gotenberg / Chromium\n(report conversion; placement/isolation to verify)"]
+    N8N -->|"HTML for PDF conversion"| GOT
+    GOT -->|"PDF returned to workflow"| N8N
   end
   subgraph AWS["AWS managed-service boundary"]
     BR["Amazon Bedrock\nDeepSeek V3.2"]
@@ -47,13 +48,13 @@ flowchart LR
   WIN -->|"Endpoint telemetry"| WAZ
   WAZ -->|"Alert transport\n(details not inferred)"| N8N
   N8N -->|"Model invocation"| BR
-  N8N -->|"PDF report storage"| S3
+  N8N -->|"Generated PDF upload"| S3
   N8N -->|"Notifications"| DIS
   N8N -->|"Review / approval interface"| AN
   AN -->|"Decision"| N8N
 ```
 
-**Diagram notes:** Wazuh is shown as a separate monitoring trust boundary. The repository does not establish that Wazuh shares the n8n Docker host or network. Bedrock and S3 are AWS managed services, not containers on the EC2 host. Discord is external. Gotenberg is shown as part of the report path only where deployed; its network isolation must be verified separately.
+**Diagram notes:** Wazuh is shown as a separate monitoring trust boundary. The repository does not establish that Wazuh shares the n8n Docker host or network. Bedrock and S3 are AWS managed services, not containers on the EC2 host. Discord is external. Gotenberg is shown as a report-conversion dependency; its deployment placement and network isolation are not established by the published evidence. The project owner also reports a separate EC2 backup instance, but backup restoration and failover have not been demonstrated; it is not represented as a high-availability cluster.
 
 
 
