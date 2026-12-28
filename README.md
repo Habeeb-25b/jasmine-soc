@@ -4,138 +4,148 @@
 
 Evidence-driven intelligence | Automated investigation | Human-controlled response
 
-JASMINE SOC is a security operations project that brings together endpoint telemetry, alert processing, investigation workflows, AI-assisted analysis, controlled decision routing, and incident-report generation.
+JASMINE SOC is a security operations engineering project that connects endpoint telemetry, Wazuh alerting, n8n orchestration, AI-assisted investigation, deterministic validation, analyst review, notifications, and incident-report generation.
 
-The platform is designed to help an analyst move from a security alert to a structured, evidence-linked investigation outcome. AI supports the investigation; deterministic checks and human approval remain important safeguards.
+The objective is to help an analyst move from an alert to a structured, traceable investigation outcome. AI assists analysis; it is not the source of truth and does not independently authorize sensitive response actions.
 
 ## Project principles
 
-- **Evidence first:** conclusions should be traceable to available alert and endpoint evidence.
-- **Human-controlled response:** AI-generated analysis does not automatically authorize every response action.
-- **Deterministic safeguards:** workflow rules and validation steps constrain downstream decisions.
+- **Evidence first:** findings should be traceable to available alert and endpoint evidence.
+- **Human-controlled response:** AI-generated analysis is not authorization.
+- **Deterministic safeguards:** workflow validation constrains downstream decisions.
 - **Separation of duties:** investigation, notification, report storage, and analyst review are distinct functions.
-- **Credential hygiene:** cloud services should use IAM-based access where supported; secrets must not be committed to source control.
+- **Honest uncertainty:** missing telemetry is not proof that an event did not occur.
+- **Credential hygiene:** secrets and unredacted operational data do not belong in source control.
 
-## Architecture diagram
+## Architecture
 
 ![JASMINE SOC architecture](docs/architecture.png)
 
-The diagram presents the platform's logical components and integrations. Refer to the deployment and integration notes below for component-specific status and caveats.
+The diagram is a logical architecture view. See [deployment boundaries](docs/deployment-overview.md), [integrations](docs/integrations.md), and [known limitations](docs/validation-and-known-gaps.md) before treating every component as production-hardened.
 
-## Platform screenshots
+## Demonstrated platform screenshots
 
 ### Wazuh Dashboard
-
-![JASMINE SOC Wazuh Dashboard](docs/screenshots/wazuh-dashboard.png.JPG)
+![Wazuh Dashboard](docs/screenshots/wazuh-dashboard.png.JPG)
 
 ### Main SOC workflow — ingestion
-
-![Main SOC workflow — ingestion overview](docs/screenshots/main-soc-01-ingestion.png)
-
-![Main SOC workflow — ingestion detail](docs/screenshots/main-soc-1.1-ingestion.png)
+![Ingestion overview](docs/screenshots/main-soc-01-ingestion.png)
+![Ingestion detail](docs/screenshots/main-soc-1.1-ingestion.png)
 
 ### Main SOC workflow — investigation
-
-![Main SOC workflow — investigation](docs/screenshots/main-soc-02-investigation.png)
+![Investigation workflow](docs/screenshots/main-soc-02-investigation.png)
 
 ### Main SOC workflow — decision routing
+![Decision routing overview](docs/screenshots/main-soc-03-decision-routing.png)
+![Decision routing detail 1](docs/screenshots/main-soc-03.1-decision-routing.png)
+![Decision routing detail 2](docs/screenshots/main-soc-03.2-decision-routing.png)
+![Decision routing detail 3](docs/screenshots/main-soc-03.3-decision-routing.png)
 
-![Main SOC workflow — decision routing overview](docs/screenshots/main-soc-03-decision-routing.png)
-
-![Main SOC workflow — decision routing detail 1](docs/screenshots/main-soc-03.1-decision-routing.png)
-
-![Main SOC workflow — decision routing detail 2](docs/screenshots/main-soc-03.2-decision-routing.png)
-
-![Main SOC workflow — decision routing detail 3](docs/screenshots/main-soc-03.3-decision-routing.png)
-
-### Report-generation workflow
-
-![Report generation — initial workflow](docs/screenshots/report-generation-initial.png)
-
-![Report generation — final workflow](docs/screenshots/report-generation-final.png)
+### Report generation
+![Initial report workflow](docs/screenshots/report-generation-initial.png)
+![Final report workflow](docs/screenshots/report-generation-final.png)
 
 ### Discord notification
+![Discord notification](docs/screenshots/dicord_notification.jpg)
 
-![JASMINE SOC Discord notification](docs/screenshots/dicord_notification.jpg)
+See the [screenshot index](docs/screenshots/README.md) for the exact image inventory.
 
-## High-level architecture
+## High-level data flow
 
 ```text
 Windows endpoint
   └─ Wazuh Agent + Sysmon + Windows Security Events
-             │
-             ▼
-       Wazuh platform
-             │ alert integration
-             ▼
-       n8n on Docker / EC2
-  ┌──────────┼───────────────────────────────┐
-  │          │               │               │
-  ▼          ▼               ▼               ▼
-Enrichment  Correlation   AI analysis     Decision controls
-(if enabled)              Amazon Bedrock  and verification
-                          DeepSeek V3.2
-  │          │               │               │
-  └──────────┴───────────────┴───────────────┘
-                             │
-                 ┌───────────┼────────────┐
-                 ▼           ▼            ▼
-             Analyst      Discord      Report workflow
-             review       notices      HTML → PDF
-                                          │
-                                       Amazon S3
+                    |
+                    v
+          Wazuh monitoring platform
+                    |
+             alert integration
+                    v
+       n8n workflow service (Docker / EC2)
+          |          |            |
+          |          |            +--> Discord notifications
+          |          |
+          |          +--> Amazon Bedrock / DeepSeek V3.2
+          |
+          +--> normalization, enrichment, correlation,
+               evidence checks and decision routing
+                         |
+              +----------+-----------+
+              |                      |
+              v                      v
+        Analyst review        Report generation
+                                  HTML → PDF
+                                      |
+                                  Amazon S3
 ```
 
-This is a logical overview, not a deployment manifest. Exact network boundaries, API paths, and the deployment state of individual integrations should be checked against the current environment before being treated as production facts.
+This is a logical flow, not a network or deployment manifest. Wazuh, n8n, Bedrock, S3, Gotenberg, Discord, and the analyst interface have separate trust boundaries.
 
 ## Technology overview
 
-| Area | Technology / service | Role |
+| Area | Technology | Role |
 |---|---|---|
-| Endpoint telemetry | Windows, Wazuh Agent, Sysmon, Windows Security Events | Collect endpoint security events |
-| Security monitoring | Wazuh Manager, Indexer, Dashboard | Alerting, indexing, and security visibility |
-| Workflow orchestration | n8n running in Docker on AWS EC2 | Coordinate ingestion and investigation workflows |
-| AI investigation | Amazon Bedrock with DeepSeek V3.2 | Assist with analysis and report content |
-| Notifications | Discord webhook/API integration | Deliver operational notifications to the team |
-| Report conversion | Gotenberg / Chromium | Convert HTML report content to PDF where deployed |
-| Report storage | Amazon S3 | Store generated report artifacts |
-| Cloud access | AWS IAM role-based permissions | Authorize supported AWS API calls |
+| Endpoint telemetry | Windows, Wazuh Agent, Sysmon, Windows Security Events | Endpoint event collection |
+| Security monitoring | Wazuh Manager, Indexer, Dashboard | Alerting, indexing, visibility |
+| Orchestration | n8n in Docker on AWS EC2 | Workflow execution |
+| AI investigation | Amazon Bedrock — DeepSeek V3.2 | Investigation assistance and report content |
+| Enrichment | VirusTotal file-hash lookup in the reviewed ingestion workflow | Conditional hash reputation lookup |
+| Report conversion | Gotenberg / Chromium | HTML-to-PDF conversion |
+| Report storage | Amazon S3 | Generated report artifacts |
+| Notifications | Discord webhook/API | Operational notifications |
+| Cloud identity | AWS IAM Assume Role | AWS service access |
 
-Threat-intelligence enrichment is conditional on the providers and API credentials actually configured in the deployment. No provider is assumed by this documentation.
+Threat-intelligence coverage is conditional on the configured provider and available indicator. A lookup result is not proof that a file is safe or malicious.
 
 ## Workflow outcomes
 
-The primary alert-ingestion workflow uses decision outcomes such as:
+The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVESTIGATE`, and `HUMAN_APPROVAL`. These are workflow outcomes, not proof that a remediation action executed. The project distinguishes investigation, analyst authorization, and response execution.
 
-- `AUTO_HANDLE`
-- `INVESTIGATE`
-- `HUMAN_APPROVAL`
+## Documentation
 
-These are workflow routing labels. They should not be interpreted as proof that every alert is automatically remediated. Sensitive actions should remain subject to explicit authorization and the controls implemented in the workflow.
+- [System overview](docs/system-overview.md)
+- [Workflow catalog and export policy](workflows/README.md)
+- [Report lifecycle](docs/report-lifecycle.md)
+- [Analyst dashboard and approval API](docs/analyst-dashboard.md)
+- [Integrations](docs/integrations.md)
+- [Deployment overview](docs/deployment-overview.md)
+- [Security controls and trust boundaries](docs/security-controls.md)
+- [Threat model](docs/threat-model.md)
+- [Validation findings and known gaps](docs/validation-and-known-gaps.md)
+- [Verification checklist](docs/testing-checklist.md)
+- [Screenshots](docs/screenshots/README.md)
 
-## Repository contents
+## Repository structure
 
-- `docs/` — architecture, deployment, integration, and security documentation.
-- `workflows/` — workflow documentation and safe export guidance.
+```text
+.
+├── README.md
+├── docs/
+│   ├── architecture.png
+│   ├── system-overview.md
+│   ├── deployment-overview.md
+│   ├── integrations.md
+│   ├── security-controls.md
+│   ├── report-lifecycle.md
+│   ├── analyst-dashboard.md
+│   ├── threat-model.md
+│   ├── validation-and-known-gaps.md
+│   ├── testing-checklist.md
+│   └── screenshots/
+└── workflows/
+    └── README.md
+```
 
-Implementation exports, screenshots, and sample reports will be added only after they have been reviewed and sanitized. This repository intentionally does not contain credentials, live webhook URLs, raw endpoint telemetry, or unreviewed workflow exports.
+## Security and publication policy
 
-## Security notice
+This public repository intentionally excludes production n8n exports until each export has been sanitized and re-import tested. Do not commit AWS keys, role/session credentials, Discord webhook URLs, n8n credential references, encryption keys, raw telemetry, incident PDFs, private hostnames, internal IPs, or operational IDs.
 
-Never commit:
+If a credential was exposed, revoke or rotate it. Removing it from a later commit does not invalidate the old copy in Git history.
 
-- AWS access keys, session tokens, private keys, or credentials.
-- Discord webhook URLs or bot tokens.
-- n8n credentials, encryption keys, environment files, or unredacted workflow exports.
-- Raw endpoint logs or incident reports containing personal, host, or network identifiers.
-- Internal IP addresses, private hostnames, or other operational details unless deliberately sanitized for publication.
+## Project status
 
-Use placeholders in examples and rotate any credential that is accidentally exposed.
-
-## Project status and accuracy
-
-This repository documents the known project design and technology choices. It is not a claim that every component shown is currently deployed, fully integrated, or production-hardened. Refer to the individual documentation pages for integration and deployment caveats. Update the documentation when the live workflow changes.
+This repository is a technical portfolio and engineering record, not a claim of independent security certification or production readiness. Some integration and authorization controls remain subject to end-to-end verification. The [known-gaps register](docs/validation-and-known-gaps.md) makes those limitations explicit.
 
 ## Disclaimer
 
-JASMINE SOC is a portfolio and engineering project. It is not a substitute for qualified security analysts, incident-response procedures, or organizational change-control requirements.
+JASMINE SOC is an analyst-assistance project. It does not replace qualified security analysts, incident-response procedures, or organizational change control.
