@@ -114,6 +114,9 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 - [Validation findings and known gaps](docs/validation-and-known-gaps.md)
 - [Verification checklist](docs/testing-checklist.md)
 - [Screenshots](docs/screenshots/README.md)
+- [Public release checklist](docs/release-checklist.md)
+- [Security policy](SECURITY.md)
+- [Contribution guidelines](CONTRIBUTING.md)
 
 ## Repository structure
 
@@ -131,6 +134,7 @@ The main ingestion workflow includes routing labels such as `AUTO_HANDLE`, `INVE
 │   ├── threat-model.md
 │   ├── validation-and-known-gaps.md
 │   ├── testing-checklist.md
+│   ├── release-checklist.md
 │   └── screenshots/
 ├── .github/
 │   └── workflows/
