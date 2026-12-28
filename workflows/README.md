@@ -1,44 +1,63 @@
-# n8n Workflows
+# n8n Workflow Catalog
 
-## Primary workflow
+This directory documents the n8n workflows that make up the JASMINE SOC automation layer. The production workflows remain in the user's n8n environment; this repository does not currently distribute unreviewed production exports.
 
-**Name:** `Wazuh - Security Alert Ingestion`
+## Reviewed workflows
 
-**Purpose:** coordinate alert intake and the downstream investigation process.
+| Workflow | Responsibility | Review notes |
+|---|---|---|
+| `Wazuh - Security Alert Ingestion` | Alert intake, normalization, enrichment, correlation, AI investigation, deterministic checks, routing | 95 nodes in the supplied export. Includes VirusTotal hash lookup and evidence guardrails. |
+| `AI SOC – Analyst Approval Dashboard API` | Analyst dashboard HTML, pending approvals, approval history, incident details, report retrieval | 21 nodes. Webhook authentication and incident-level authorization require deployment verification. |
+| `JASMINE SOC - INITIAL Report Generator` | Initial incident report generation | Reviewed from previously supplied workflow material; refer to report lifecycle notes. |
+| `JASMINE SOC - FINAL Report Generator` | Final report with approval and audit context; HTML-to-PDF; S3 upload; report metadata persistence | Complete export reviewed. Includes a disconnected `Convert to File` node and other items in the known-gaps register. |
+| Discord notification workflow | Operational notifications | Previously supplied and reviewed. Rotate any webhook credential that was exposed in shared/exported material. |
 
-Known workflow concepts include:
+The dashboard calls a `human-approval-decision` webhook path. The implementing workflow was not established by the dashboard API export alone; treat it as an external dependency until its handler and access controls are confirmed.
 
-1. Receive or retrieve a Wazuh alert.
-2. Normalize the alert data.
-3. Enrich and correlate evidence where configured.
-4. Request AI-assisted analysis using DeepSeek V3.2 through Amazon Bedrock.
-5. Apply validation and deterministic decision controls.
-6. Route the case to the appropriate workflow outcome.
-7. Generate and store a report where the report pipeline is enabled.
-8. Send an operational notification through Discord where configured.
+## Main ingestion workflow — observed responsibilities
 
-The known decision outcomes include:
+The supplied export contains logic for Wazuh alert validation and normalization, duplicate handling, persistence to n8n Data Tables, extraction of process/account/logon/session/network evidence, conditional VirusTotal file-hash lookup, correlation, and deterministic guardrail results.
 
-- `AUTO_HANDLE`
-- `INVESTIGATE`
-- `HUMAN_APPROVAL`
+The workflow distinguishes evidence from inference. Correlation is contextual support, not proof of causation. A missing field is not evidence that an event did not occur.
 
-The labels alone do not define the exact action taken. Document each branch from the current workflow implementation.
+## Final report workflow — observed path
 
-## Export policy
+1. Receive an `incident_id` from another workflow.
+2. Retrieve the correlated incident record, human approval records, and approval audit history.
+3. Merge those records and construct FINAL report context.
+4. Generate HTML report content.
+5. Submit HTML to the Gotenberg Chromium conversion endpoint.
+6. Upload the returned file to Amazon S3 using an Assume Role credential.
+7. Insert report metadata into `Wazuh_Incident_Reports`.
 
-Before adding an n8n workflow JSON export to this repository:
+The report context explicitly defaults response execution to `NOT_YET_SUPPLIED`; an approval decision must not be described as proof that a response action executed.
 
-1. Export from the current workflow version.
-2. Remove credential values, credential identifiers where sensitive, webhook secrets, authentication headers, and environment-specific URLs.
-3. Remove or replace internal IP addresses, hostnames, usernames, and account identifiers.
-4. Inspect every node parameter and embedded expression for secrets.
-5. Replace live endpoints with clearly marked placeholders.
-6. Confirm the sanitized export can be imported without exposing credentials.
-7. Record the workflow version and export date.
+## Export and publication policy
 
-Never commit an unreviewed production workflow export.
+Do not commit raw n8n exports. Before publishing an export:
 
-## Future additions
+1. Export the current workflow from n8n.
+2. Remove secret values, credential IDs/references where sensitive, authentication headers, webhook tokens, pinned execution data, and environment-specific URLs.
+3. Replace account identifiers, bucket names, workflow IDs, Data Table IDs, project IDs, instance fingerprints, private IPs, hostnames, and usernames with neutral placeholders.
+4. Review every node parameter, expression, code node, sticky note, and embedded HTML/JavaScript.
+5. Confirm that no raw endpoint telemetry, incident data, or personal data remains.
+6. Validate JSON syntax and import the sanitized copy into a non-production test instance.
+7. Document the tested workflow version and known limitations.
 
-Add sanitized workflow exports, node-by-node documentation, and test fixtures only after the artifacts have been reviewed. Do not use fabricated JSON or screenshots as evidence of a deployed implementation.
+A sanitized export is not automatically safe merely because credential values are stored separately by n8n.
+
+## Why exports are not included yet
+
+The reviewed exports contain environment-specific identifiers and references, and the dashboard/API review identified authorization questions that must be resolved before presenting the workflow JSON as a safe reusable template. Screenshots and workflow documentation are provided as evidence of the workflow structure without publishing those operational details.
+
+## Future artifact layout
+
+When safe, reviewed exports are ready, use descriptive filenames such as:
+
+- `wazuh-alert-ingestion.sanitized.json`
+- `analyst-approval-dashboard-api.sanitized.json`
+- `initial-report-generator.sanitized.json`
+- `final-report-generator.sanitized.json`
+- `discord-notification.sanitized.json`
+
+Never include credentials or production environment values in example files.
