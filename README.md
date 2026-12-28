@@ -182,6 +182,18 @@ This public repository excludes raw production n8n exports. It includes two inac
 
 If a credential was exposed, revoke or rotate it. Removing it from a later commit does not invalidate the old copy in Git history.
 
+## Security controls and testing configuration
+
+The project architecture includes the following access and operational controls:
+
+- **Webhook authentication:** Authentication is implemented for the webhook endpoints. It was disabled in the controlled workflow-testing configuration so the workflows could be exercised during development. This testing configuration should not be interpreted as the intended secured configuration.
+- **Dashboard access:** The analyst dashboard is protected by login credentials.
+- **Discord access:** The Discord server is private and access is restricted to invited members. Private server membership is an additional access boundary, not a replacement for authorization checks in the application.
+- **Backup infrastructure:** A separate EC2 instance is maintained for backup purposes. Its existence does not by itself establish high availability or prove that restoration has been tested.
+- **Testing scope:** Some controls were intentionally not enabled during workflow testing. The presence of a control in the intended architecture is distinct from independently validating its enforcement, configuration, and failure behavior.
+
+Accordingly, screenshots, workflow tests, and sanitized exports should not be read as proof that every security control was enabled or penetration-tested in the test environment. Production/deployment configuration and test configuration must be assessed separately.
+
 ## Future roadmap
 
 The next planned enhancement is **AI-assisted low-severity alert triage and handling**. This is a future development objective, not a capability claimed as currently implemented.
@@ -205,7 +217,7 @@ Stopping or terminating EC2 does not automatically remove separately stored reso
 
 ## Project status
 
-The public documentation and artifact-validation workflow are published. The repository is a technical portfolio and engineering record, not a claim of independent security certification or production readiness. Only two complete sanitized workflow exports are included; INITIAL, FINAL, and Discord full workflow exports remain unpublished because their complete source JSON was not available for a fresh security review in the publication workspace. The FINAL report HTML Code-node snippet is not a substitute for the full workflow. Dashboard/approval authentication and end-to-end behavior also require verification in the deployed environment. See [known gaps](docs/validation-and-known-gaps.md) and the [release checklist](docs/release-checklist.md).
+The public documentation and artifact-validation workflow are published. The repository is a technical portfolio and engineering record, not a claim of independent security certification or production readiness. Only two complete sanitized workflow exports are included; INITIAL, FINAL, and Discord full workflow exports remain unpublished because their complete source JSON was not available for a fresh security review in the publication workspace. The FINAL report HTML Code-node snippet is not a substitute for the full workflow. Authentication and access controls are part of the intended deployment configuration; selected controls were disabled for controlled workflow testing. Their enforcement and end-to-end behavior were not independently security-tested as part of the published evidence. See [known gaps](docs/validation-and-known-gaps.md) and the [release checklist](docs/release-checklist.md).
 
 ## Disclaimer
 
