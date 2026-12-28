@@ -1,5 +1,7 @@
 # JASMINE SOC
 
+[![Validate public workflow artifacts](https://github.com/Habeeb-25b/jasmine-soc/actions/workflows/public-artifact-validation.yml/badge.svg)](https://github.com/Habeeb-25b/jasmine-soc/actions/workflows/public-artifact-validation.yml)
+
 **AI-Assisted Security Operations Investigation Platform**
 
 Evidence-driven intelligence | Automated investigation | Human-controlled response
